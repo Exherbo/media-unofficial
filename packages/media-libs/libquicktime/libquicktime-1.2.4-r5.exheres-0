@@ -36,7 +36,7 @@ DEPENDENCIES="
             media-libs/faad2[>=2.0]
         )
         dv? ( media-libs/libdv[>=0.102] )
-        h264? ( media-libs/x264 )
+        h264? ( media-libs/x264:= )
         mp3? ( media-sound/lame[>=3.93] )
         opengl? ( x11-dri/mesa )
         providers:ijg-jpeg? ( media-libs/jpeg:= )
