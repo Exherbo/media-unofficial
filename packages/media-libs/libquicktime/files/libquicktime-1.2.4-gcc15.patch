@@ -1,0 +1,43 @@
+Source: Debian, https://salsa.debian.org/multimedia-team/libquicktime/-/blob/1f17639b168b69aa6f9986e9de97b6eb19efaf6f/debian/patches/gcc15.patch
+Upstream: Yes, fixed in git
+Reason: Fix build with GCC 15
+
+Description: Fix FTBFS with gcc15
+ decode_audio takes no arguments. remove the argument so the error goes away.
+Author: Steven Schultz
+Origin: upstream
+Forwarded: https://sourceforge.net/p/libquicktime/git/ci/5aba9baafc67b0e3bb7bc77689ec11a2ada6371b/
+Applied-Upstream: 5aba9baafc67b0e3bb7bc77689ec11a2ada6371b
+Reviewed-by: IOhannes m zmölnig
+Last-Update: 2025-09-08
+---
+This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
+--- libquicktime.orig/utils/lqtplay.c
++++ libquicktime/utils/lqtplay.c
+@@ -1477,7 +1477,7 @@
+     while(!done) {
+         /* Decode new audio samples */
+         if(!qt_audio_samples_in_buffer)
+-          decode_audio(AUDIO_BLOCK_SIZE);
++          decode_audio();
+         ret = snd_pcm_writei(pcm_handle, (void *)(qt_audio_ptr), qt_audio_samples_in_buffer);
+         if (ret == -EAGAIN) { 
+             ret = 0;
+@@ -1515,7 +1515,7 @@
+     int rc, n, revents;
+ 
+     if(!qt_audio_samples_in_buffer)
+-      decode_audio(AUDIO_BLOCK_SIZE);
++      decode_audio();
+ 
+     /* this code is absolutely horrible.  do not follow this example. */
+ 
+@@ -1557,7 +1557,7 @@
+     int rc;
+ 
+     if(!qt_audio_samples_in_buffer)
+-      decode_audio(AUDIO_BLOCK_SIZE);
++      decode_audio();
+     
+     rc = write(oss_fd,qt_audio_ptr,qt_audio_samples_in_buffer * qt_channels * sizeof(*qt_audio));
+     switch (rc) {

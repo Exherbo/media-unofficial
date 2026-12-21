@@ -48,6 +48,8 @@ DEPENDENCIES="
 DEFAULT_SRC_PREPARE_PATCHES=(
     "${FILES}"/${PN}-1.2.4-CVE-2016-2399.patch
     "${FILES}"/${PN}-1.2.4-CVE-2017-9122.patch
+    "${FILES}"/${PN}-1.2.4-gcc15.patch
+    "${FILES}"/${PN}-1.2.4-add-missing-include.patch
 )
 
 DEFAULT_SRC_CONFIGURE_PARAMS=(

@@ -1,0 +1,26 @@
+Source: Debian, https://salsa.debian.org/multimedia-team/libquicktime/-/blob/master/debian/patches/0012-Add-missing-include.patch
+Upstream: Yes, fixed in git
+Reason: Fix build
+
+From: Sebastian Ramacher <sramacher@debian.org>
+Date: Wed, 13 Mar 2024 23:46:23 +0100
+Subject: Add missing include
+Applied-Upstream: 55f5d4523a96cdf2a45a3af81b8d251337c5d020
+Forwarded: not-needed
+
+---
+ plugins/png/qtpng.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/plugins/png/qtpng.c b/plugins/png/qtpng.c
+index 3998f19..7d57820 100644
+--- a/plugins/png/qtpng.c
++++ b/plugins/png/qtpng.c
+@@ -26,6 +26,7 @@
+ #include <quicktime/colormodels.h>
+ #include <png.h>
+ #include <stdlib.h>
++#include <string.h>
+ #include "qtpng.h"
+ 
+ typedef struct
